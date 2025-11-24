@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Helvetica', sans-serif; padding: 40px; }
+        h1 { text-align: center; font-size: 18px; text-transform: uppercase; text-decoration: underline; margin-bottom: 40px; }
+        p { text-align: justify; line-height: 1.5; margin-bottom: 20px; font-size: 14px; }
+        .amount { font-weight: bold; font-size: 16px; }
+        .signatures { margin-top: 80px; text-align: center; }
+        .line { border-top: 1px solid black; width: 250px; margin: 0 auto; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>CERTIFICACIÓN DE DEUDA DE CONDOMINIO</h1>
+
+    <p>
+        <strong>A QUIEN PUEDA INTERESAR:</strong>
+    </p>
+
+    <p>
+        El suscrito, <strong>{{ user.first_name }} {{ user.last_name }}</strong>, en su calidad de Administrador del
+        <strong>CONDOMINIO {{ case.condominium.name }}</strong>, ubicado en {{ case.condominium.address }},
+        con RNC No. {{ case.condominium.rnc }}.
+    </p>
+
+    <p>
+        <strong>CERTIFICA Y DA FE:</strong>
+    </p>
+
+    <p>
+        Que el/la Sr(a). <strong>{{ case.owner.first_name }} {{ case.owner.last_name }}</strong>,
+        titular del apartamento <strong>{{ case.owner.apartment_number }}</strong>,
+        mantiene una deuda acumulada por concepto de cuotas de mantenimiento, gastos comunes y mora
+        (Interés aplicable: {{ case.condominium.interest_rate }}%).
+    </p>
+
+    <p>
+        Que el monto total adeudado a la fecha asciende a la suma de:
+    </p>
+
+    <p class="amount">
+        RD$ {{ case.total_with_interest }}
+    </p>
+
+    <p>
+        Esta certificación se expide para los fines legales correspondientes, en la ciudad de Santo Domingo,
+        a los ({{ case.updated_at|date:"d" }}) días del mes de ({{ case.updated_at|date:"F" }})
+        del año ({{ case.updated_at|date:"Y" }}).
+    </p>
+
+    <div class="signatures">
+        <div class="line"></div>
+        <p><strong>{{ user.first_name }} {{ user.last_name }}</strong><br>
+        Administrador</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-6">
+        <h2 class="mb-0">Dashboard</h2>
+        <p class="text-muted">Welcome back, {{ user.username }}!</p>
+    </div>
+    <div class="col-md-6">
+        <form method="get" action="" class="d-flex">
+            <input class="form-control me-2" type="search" name="q" placeholder="Search owner, apt, or debt..." value="{{ query|default:'' }}" aria-label="Search">
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+            {% if query %}
+                <a href="{% url 'dashboard' %}" class="btn btn-link text-decoration-none">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card p-3 bg-light border-0">
+            <div class="d-flex gap-2">
+                <a href="{% url 'add_condominium' %}" class="btn btn-primary">+ Add Condominium</a>
+                <a href="{% url 'create_case' %}" class="btn btn-success">+ Create New Case</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        {% if query %}
+            <h4 class="mb-3">Search Results for "{{ query }}"</h4>
+        {% else %}
+            <h4 class="mb-3">Recent Cases</h4>
+        {% endif %}
+
+        {% if cases %}
+            {% for case in cases %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h5 class="card-title">
+                                    <a href="{% url 'case_detail' case.id %}" class="text-decoration-none fw-bold">
+                                        Case #{{ case.id }}: {{ case.owner.first_name }} {{ case.owner.last_name }}
+                                    </a>
+                                </h5>
+                                <h6 class="card-subtitle mb-2 text-muted">{{ case.owner.apartment_number }} - {{ case.condominium.name }}</h6>
+                            </div>
+                            <span class="badge bg-warning text-dark">{{ case.get_status_display }}</span>
+                        </div>
+
+                        <p class="card-text mt-2">
+                            Principal: ${{ case.debt_amount }} <br>
+                            <span class="fw-bold text-success">Total to Pay: ${{ case.total_with_interest }}</span>
+                        </p>
+
+                        <a href="{% url 'case_detail' case.id %}" class="btn btn-sm btn-outline-secondary">View Details & Documents &rarr;</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">
+                No cases found. Create a new case to get started.
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-4">
+        <h4 class="mb-3">Your Condominiums</h4>
+        {% if condos %}
+            <div class="list-group">
+                {% for condo in condos %}
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">{{ condo.name }}</h5>
+                        </div>
+                        <p class="mb-1 small text-muted">{{ condo.address }}</p>
+                        <small>RNC: {{ condo.rnc }} | Rate: {{ condo.interest_rate }}%</small>
+                        <div class="mt-2">
+                            <a href="{% url 'add_owner' condo.id %}" class="btn btn-sm btn-link p-0 text-decoration-none">+ Add Delinquent Owner</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card">
+                <div class="card-body text-center">
+                    <p class="text-muted">No condominiums yet.</p>
+                    <a href="{% url 'add_condominium' %}" class="btn btn-sm btn-primary">Add Condo</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

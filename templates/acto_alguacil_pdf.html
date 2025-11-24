@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Times New Roman', serif; padding: 40px; font-size: 14px; }
+        h1 { text-align: center; font-size: 16px; text-transform: uppercase; text-decoration: underline; margin-bottom: 20px; }
+        p { text-align: justify; line-height: 1.6; margin-bottom: 15px; }
+        .header { text-align: center; margin-bottom: 30px; font-weight: bold; }
+        .signatures { margin-top: 60px; }
+        .line { border-top: 1px solid black; width: 200px; margin-top: 50px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        ACTO DE ALGUACIL<br>
+        INTIMACIÓN DE PAGO Y PUESTA EN MORA
+    </div>
+
+    <p>
+        <strong>ACTO NÚMERO: ___________</strong>
+    </p>
+
+    <p>
+        En la ciudad de Santo Domingo, Distrito Nacional, Capital de la República Dominicana,
+        a los ({{ case.updated_at|date:"d" }}) días del mes de ({{ case.updated_at|date:"F" }})
+        del año ({{ case.updated_at|date:"Y" }}).
+    </p>
+
+    <p>
+        <strong>A REQUERIMIENTO DE:</strong> El <strong>CONDOMINIO {{ case.condominium.name }}</strong>,
+        organizado de acuerdo a las leyes dominicanas, representado por su Administrador,
+        el señor(a) <strong>{{ user.first_name }} {{ user.last_name }}</strong>.
+    </p>
+
+    <p>
+        <strong>YO,</strong> _______________________________________________________________,
+        Alguacil de Estrado/Ordinario del _____________________________________________,
+        debidamente nombrado, recibido y juramentado.
+    </p>
+
+    <p>
+        <strong>HE NOTIFICADO A:</strong><br>
+        Al señor(a) <strong>{{ case.owner.first_name }} {{ case.owner.last_name }}</strong>,
+        en su domicilio ubicado en el apartamento <strong>{{ case.owner.apartment_number }}</strong>
+        del Condominio {{ case.condominium.name }}.
+    </p>
+
+    <p>
+        <strong>MI MINISTERIO PARA HACERLE SABER:</strong>
+    </p>
+
+    <p>
+        Que mi requeriente, por medio del presente acto, le <strong>INTIMA FORMALMENTE</strong>
+        a realizar el pago inmediato de la suma de:
+    </p>
+
+    <p style="text-align: center; font-weight: bold; font-size: 16px; margin: 20px 0;">
+        RD$ {{ case.total_with_interest }}
+    </p>
+
+    <p>
+        Monto adeudado por concepto de cuotas de mantenimiento vencidas, gastos comunes e intereses
+        (tasa aplicada: {{ case.condominium.interest_rate }}%).
+    </p>
+
+    <p>
+        Se le advierte que de no obtemperar al presente requerimiento de pago en el plazo de un (1) día franco,
+        mi requeriente procederá a inscribir el <strong>PRIVILEGIO DE LOS CONDÓMINES</strong> sobre su inmueble
+        y procederá a la ejecución forzosa del mismo.
+    </p>
+
+    <p>
+        BAJO TODA CLASE DE RESERVAS DE DERECHO Y ACCIONES.
+    </p>
+
+    <div class="signatures">
+        <div class="line"></div>
+        <p>EL ALGUACIL</p>
+    </div>
+</body>
+</html>

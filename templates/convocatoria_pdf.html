@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Helvetica', sans-serif; padding: 40px; }
+        h1 { text-align: center; font-size: 18px; text-transform: uppercase; }
+        p { text-align: justify; line-height: 1.5; margin-bottom: 15px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .signatures { margin-top: 50px; }
+        .line { border-top: 1px solid black; width: 200px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>CONVOCATORIA A ASAMBLEA GENERAL</h1>
+        <h3>CONDOMINIO {{ case.condominium.name }}</h3>
+    </div>
+
+    <p>
+        <strong>FECHA:</strong> {{ case.updated_at|date:"d/m/Y" }}<br>
+        <strong>A:</strong> Todos los Copropietarios
+    </p>
+
+    <p>
+        Por medio de la presente, se convoca a la Asamblea General Ordinaria para tratar asuntos de interés común,
+        específicamente la situación de morosidad del apartamento <strong>{{ case.owner.apartment_number }}</strong>.
+    </p>
+
+    <p>
+        <strong>AGENDA DEL DÍA:</strong><br>
+        1. Comprobación del Quórum.<br>
+        2. Presentación del estado de cuenta del propietario <strong>{{ case.owner.first_name }} {{ case.owner.last_name }}</strong>.<br>
+        3. Aprobación de deuda total ascendente a <strong>RD$ {{ case.total_with_interest }}</strong> (Incluye mora).<br>
+        4. Autorización para apoderar abogado y realizar embargo.
+    </p>
+
+    <p>
+        Esperamos su puntual asistencia.
+    </p>
+
+    <div class="signatures">
+        <div class="line"></div>
+        <p><strong>{{ user.first_name }} {{ user.last_name }}</strong><br>
+        Administrador</p>
+    </div>
+</body>
+</html>

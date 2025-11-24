@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-3">
+    <div class="col-12">
+        <a href="{% url 'dashboard' %}" class="text-decoration-none">&larr; Back to Dashboard</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Case #{{ case.id }}</h4>
+                <span class="badge bg-light text-primary">{{ case.get_status_display }}</span>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ case.owner.first_name }} {{ case.owner.last_name }}</h5>
+                <h6 class="card-subtitle mb-3 text-muted">Apartment: {{ case.owner.apartment_number }} | {{ case.condominium.name }}</h6>
+
+                <hr>
+
+                <div class="row text-center mb-3">
+                    <div class="col-md-6">
+                        <small class="text-muted">Principal Debt</small>
+                        <h3>${{ case.debt_amount }}</h3>
+                    </div>
+                    <div class="col-md-6">
+                        <small class="text-muted">Total Due (w/ Interest)</small>
+                        <h3 class="text-success fw-bold">${{ case.total_with_interest }}</h3>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <small class="text-muted">Interest Rate Applied: {{ case.condominium.interest_rate }}%</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Legal Documents Generator</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    <a href="{% url 'generate_convocatoria_pdf' case.id %}" target="_blank" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>1. Convocatoria (Call to Meeting)</strong>
+                            <div class="small text-muted">Step 1: Invite owners to assembly.</div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-danger">Download PDF</button>
+                    </a>
+
+                    <a href="{% url 'generate_acta_pdf' case.id %}" target="_blank" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>2. Acta de Asamblea (Minutes)</strong>
+                            <div class="small text-muted">Step 2: Proof that debt was approved.</div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary">Download PDF</button>
+                    </a>
+
+                    <a href="{% url 'generate_certificacion_pdf' case.id %}" target="_blank" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div>
+                            <strong>3. Certificación de Deuda</strong>
+                            <div class="small text-muted">Step 3: Admin confirms the total amount.</div>
+                        </div>
+                        <button class="btn btn-sm btn-outline-success">Download PDF</button>
+                    </a>
+
+                    <a href="{% url 'generate_acto_alguacil_pdf' case.id %}" target="_blank" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center bg-light">
+                        <div>
+                            <strong>4. Acto de Alguacil (Notification)</strong>
+                            <div class="small text-muted">Step 4: Bailiff notification to debtor.</div>
+                        </div>
+                        <button class="btn btn-sm btn-dark">Download PDF</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Update Status</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label">Current Status</label>
+                        <select name="status" class="form-select">
+                            {% for code, name in case.STATUS_CHOICES %}
+                                <option value="{{ code }}" {% if case.status == code %}selected{% endif %}>{{ name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Months Owed</label>
+                        <input type="number" name="months_owed" value="{{ case.months_owed }}" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

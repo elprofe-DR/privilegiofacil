@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Helvetica', sans-serif; padding: 40px; }
+        h1 { text-align: center; font-size: 18px; text-transform: uppercase; }
+        p { text-align: justify; line-height: 1.5; margin-bottom: 15px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .signatures { margin-top: 50px; }
+        .line { border-top: 1px solid black; width: 200px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>ACTA DE ASAMBLEA GENERAL ORDINARIA</h1>
+        <h3>CONDOMINIO {{ case.condominium.name }}</h3>
+    </div>
+
+    <p>
+        En la ciudad de Santo Domingo, Distrito Nacional, Capital de la República Dominicana,
+        a los ({{ case.updated_at|date:"d" }}) días del mes de ({{ case.updated_at|date:"F" }})
+        del año ({{ case.updated_at|date:"Y" }}).
+    </p>
+
+    <p>
+        REUNIDOS los copropietarios del <strong>{{ case.condominium.name }}</strong>,
+        ubicado en {{ case.condominium.address }}, se procedió a celebrar la Asamblea General.
+    </p>
+
+    <p>
+        <strong>AGENDA DEL DÍA:</strong><br>
+        1. Comprobación del Quórum.<br>
+        2. Conocimiento y aprobación de la deuda del propietario <strong>{{ case.owner.first_name }} {{ case.owner.last_name }}</strong>.<br>
+        3. Autorización para inicio de acciones legales.
+    </p>
+
+    <p>
+        <strong>RESOLUCIONES:</strong><br>
+        SE APRUEBA la certificación de deuda total por un monto de <strong>RD$ {{ case.total_with_interest }}</strong>
+        correspondiente al apartamento <strong>{{ case.owner.apartment_number }}</strong>.
+    </p>
+
+    <div class="signatures">
+        <p>Firmado por:</p>
+        <div class="line"></div>
+        <p>Presidente de la Asamblea</p>
+
+        <div class="line"></div>
+        <p>Secretario</p>
+    </div>
+</body>
+</html>
